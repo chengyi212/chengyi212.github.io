@@ -1,180 +1,391 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Team | Cheng Research Lab</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team | Cheng Research Lab</title>
   <style>
+    :root {
+      --navy: #003f76;
+      --ink: #203447;
+      --muted: #506478;
+      --line: #d6e2ec;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      max-width: 1100px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.7;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+      color: var(--ink);
+      background: #fff;
+      font: 16px/1.65 Arial, Helvetica, "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      overflow-wrap: anywhere;
     }
+
+    h1, h2, h3, p, ul, dl, dd { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    h1, h2, h3 { color: var(--navy); line-height: 1.3; }
+    h1 { margin: 28px 0; font-size: clamp(26px, 3vw, 34px); }
+    a { color: var(--navy); text-decoration: none; text-underline-offset: 4px; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+
+    /* Site navigation */
     nav {
-      margin-bottom: 30px;
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 28px;
+      border-bottom: 1px solid var(--line);
     }
+
     nav a {
-      margin-right: 24px;
-      text-decoration: none;
+      padding: 6px 0 10px;
       color: #333;
       font-size: 18px;
     }
-    nav a:hover { text-decoration: underline; }
 
+    nav a[aria-current="page"] {
+      color: var(--navy);
+      font-weight: bold;
+      border-bottom: 3px solid currentColor;
+    }
+
+    /* Portrait and contact details */
     .pi {
       display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 30px;
-      margin-top: 30px;
+      grid-template-columns: 260px minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(24px, 4vw, 56px);
+    }
+
+    .portrait {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    address {
+      display: grid;
+      gap: 5px;
+      margin-top: 16px;
+      font-style: normal;
+      font-size: 15px;
+    }
+
+    /* Bilingual profile */
+    .name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 14px;
+      margin-bottom: 8px;
+      font-size: 30px;
+    }
+
+    .name span { font-size: 18px; font-weight: 500; }
+    .affiliation { color: var(--muted); }
+    .affiliation span { display: inline-block; }
+    .affiliation span::before { content: " · "; white-space: pre; }
+
+    .identity + .identity {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .honors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 0;
+      margin-bottom: 6px;
+      color: #1c4b75;
+      font-weight: bold;
+    }
+
+    .honors li:not(:last-child)::after {
+      content: "｜";
+      margin: 0 4px;
+      color: #92a9bd;
+      font-weight: normal;
+    }
+
+    /* Section headings and editorial appointments */
+    .section-title {
+      margin: 32px 0 14px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--line);
+      font-size: 22px;
+    }
+
+    .section-title span, dt span {
+      margin-left: 6px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: normal;
+    }
+
+    .appointments {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 15px 22px;
       align-items: start;
     }
 
-    .pi img {
-      width: 260px;
-      height: auto;
-      display: block;
-      border-radius: 6px;
-      border: 1px solid #eee;
+    .appointments dt { font-size: 15px; font-weight: bold; }
+    .appointments dt span { display: block; margin: 0; font-size: 14px; }
+    .appointments dd { padding-left: 18px; border-left: 2px solid var(--line); }
+
+    /* Biography and awards span the full page width */
+    .bio p + p { margin-top: 12px; }
+
+    .awards li {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: 4px 20px;
+      padding: 9px 0;
+      border-bottom: 1px solid #e9eff4;
     }
 
-    h1, h2 { margin-top: 0; }
-    .muted { color: #555; }
-    ul { margin-top: 6px; }
+    .year {
+      color: var(--navy);
+      font-weight: bold;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 960px) {
+      .pi { grid-template-columns: 226px minmax(0, 1fr); }
+      .appointments { display: block; }
+      .appointments dt span { display: inline-block; margin-left: 6px; }
+      .appointments dd { margin-top: 3px; border: 0; padding: 0; }
+      .appointments dd + dt { margin-top: 12px; }
+      .honors { display: block; }
+      .honors li:not(:last-child)::after { content: none; }
+    }
+
+    @media (max-width: 740px) {
+      body { padding: 16px 18px 40px; }
+      nav { gap: 2px 20px; }
+      nav a { font-size: 16px; padding: 5px 0; }
+      h1 { margin: 22px 0; }
+      .pi { grid-template-columns: minmax(0, 1fr); }
+      .contact { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; }
+      .portrait { width: min(36%, 170px); }
+      address { flex: 1 1 196px; margin: 0; font-size: 14px; }
+      .name { font-size: 26px; }
+      .section-title { margin-top: 26px; font-size: 20px; }
+      .section-title span { display: inline-block; font-size: 14px; }
+      .awards li { grid-template-columns: 1fr; gap: 0; }
+      .year { font-size: 14px; }
+    }
+
+    @media (max-width: 560px) {
+      nav {
+        display: grid;
+        grid-template-columns: 1.25fr 0.8fr 1fr;
+        gap: 4px 8px;
+        justify-items: start;
+      }
+
+      .identity:lang(zh-CN) .affiliation span { display: block; }
+      .identity:lang(zh-CN) .affiliation span::before { content: none; }
+    }
+
+    @media print {
+      body { padding: 0; font-size: 11pt; }
+      nav { display: none; }
+      .pi { grid-template-columns: 175px 1fr; }
+      .contact { display: block; }
+      .portrait { width: 100%; }
+      h1, h2, h3, dt { break-after: avoid; }
+      .awards li, .contact, .identity { break-inside: avoid; }
+    }
   </style>
 </head>
 
 <body>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="team.html" aria-current="page">Team</a>
+    <a href="research.html">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="news.html">News</a>
+    <a href="join.html">Join us</a>
+  </nav>
 
-<nav>
-  <a href="index.html">Home</a>
-  <a href="team.html">Team</a>
-  <a href="research.html">Research</a>
-  <a href="publications.html">Publications</a>
-  <a href="news.html">News</a>
-  <a href="join.html">Join us</a>
-</nav>
+  <main>
+    <h1>Principal Investigator</h1>
 
-<h1>Principal Investigator</h1>
+    <div class="pi">
+      <div class="contact">
+        <img class="portrait" src="https://chengyi212.github.io/yi_cheng.png?v=1"
+             width="1024" height="1536" alt="Yi Cheng">
+        <address>
+          <a href="https://scholar.google.com/citations?user=BcSgBQEAAAAJ&amp;hl=zh-CN"
+             target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://orcid.org/0000-0002-5865-0685"
+             target="_blank" rel="noopener">ORCID: 0000-0002-5865-0685</a>
+          <a href="mailto:chengyi@fudan.edu.cn">Email: chengyi@fudan.edu.cn</a>
+        </address>
+      </div>
 
-<div class="pi">
-  <div>
-    <!-- 加 ?v=1 用来强制刷新缓存 -->
-    <img src="https://chengyi212.github.io/yi_cheng.png?v=1" alt="Yi Cheng">
-    <p style="margin-top:12px;">
-    <a href="https://scholar.google.com/citations?user=BcSgBQEAAAAJ&hl=zh-CN" target="_blank" rel="noopener">
-        Google Scholar
-      </a><br>
-      <a href="https://orcid.org/0000-0002-5865-0685" target="_blank" rel="noopener">
-        ORCID: 0000-0002-5865-0685
-      </a><br>
-      <a href="mailto:chengyi@fudan.edu.cn">Email: chengyi@fudan.edu.cn</a>
-    </p>
-  </div>
+      <div class="profile">
+        <div class="identity" lang="zh-CN">
+          <h2 class="name">程熠 <span>助理教授</span></h2>
+          <ul class="honors">
+            <li>国家高层次青年人才</li>
+            <li>复旦大学“瑞清”青年学者</li>
+            <li>上海市晨光学者</li>
+          </ul>
+          <p class="affiliation">复旦大学智能材料与未来能源创新学院<span>先进材料实验室</span></p>
+        </div>
 
-<style>
-.yc-profile {max-width: 900px; margin: auto; color: #203447; font: 16px/1.65 Arial, "Microsoft YaHei", sans-serif; overflow-wrap: anywhere;}
-.yc-profile h2, .yc-profile h3 {color: #003f76; line-height: 1.3; margin: 0 0 9px;}
-.yc-profile h2 {font-size: 30px;}
-.yc-profile h2 span {font-size: 18px; font-weight: 500; margin-left: 8px; white-space: nowrap;}
-.yc-profile p {margin: 5px 0 13px;}
-.yc-profile .yc-honors {font-weight: bold; margin-bottom: 4px; color: #1c4b75; text-wrap: balance;}
-.yc-profile .muted {color: #495d70;}
-.yc-profile hr {border: 0; border-top: 1px solid #c3d4e3; margin: 20px 0;}
-.yc-profile h3 {margin: 29px 0 14px; padding-bottom: 8px; border-bottom: 2px solid #d6e2ec; font-size: 21px;}
-.yc-profile h3 span, .yc-profile dt span {font-size: 14px; font-weight: normal; color: #536d84; margin-left: 6px;}
-.yc-profile dl {margin: 0; display: grid; grid-template-columns: 17em 1fr; gap: 14px 20px;}
-.yc-profile dt {font-weight: bold; font-size: 15px;}
-.yc-profile dt span {display: block; margin: 0;}
-.yc-profile dd {margin: 0; border-left: 2px solid #c3d4e3; padding-left: 18px; align-self: start;}
-@media(max-width: 740px) {
-  .yc-profile dl {display: block;}
-  .yc-profile dt span {display: inline; margin-left: 4px;}
-  .yc-profile dd {margin: 4px 0 15px; padding-left: 10px;}
-  .yc-profile h2 {font-size: 26px;}
-  .yc-profile h2 span {font-size: 16px;}
-}
-</style>
-<div class="yc-profile" lang="en">
-  <h2 lang="zh-CN">程熠 <span>助理教授</span></h2>
-  <p class="yc-honors" lang="zh-CN">国家高层次青年人才｜复旦大学“瑞清”青年学者｜上海市晨光学者</p>
-  <p lang="zh-CN">复旦大学智能材料与未来能源创新学院 · 先进材料实验室</p>
-  <hr>
-  <h2>Yi Cheng <span>Assistant Professor</span></h2>
-  <p class="muted">
-    Laboratory of Advanced Materials, College of Smart Materials and Future Energy<br>
-    Fudan University, Shanghai 200433, China
-  </p>
+        <div class="identity">
+          <h2 class="name">Yi Cheng <span>Assistant Professor</span></h2>
+          <p class="affiliation">
+            Laboratory of Advanced Materials, College of Smart Materials and Future Energy<br>
+            Fudan University, Shanghai 200433, China
+          </p>
+        </div>
 
-  <h3>Editorial Appointments <span lang="zh-CN">期刊任职</span></h3>
-  <dl>
-    <dt>Senior Editorial Board Member <span lang="zh-CN">高级编委</span></dt>
-    <dd><em>Discover Nano</em></dd>
-    <dt>Young Editorial Board Member <span lang="zh-CN">青年编委</span></dt>
-    <dd><em>Science Bulletin</em>, <em>The Innovation Materials</em>,
-      <em>Carbon Energy</em>, <em>SusMat</em>, <em>Advanced Fiber Materials</em>,
-      <em>Carbon Neutralization</em>, <em>EcoEnergy</em></dd>
-    <dt>Young Academic Advisor <span lang="zh-CN">青年学术顾问</span></dt>
-    <dd><em>Exploration</em></dd>
-  </dl>
+        <section>
+          <h3 class="section-title">Editorial Appointments <span lang="zh-CN">期刊任职</span></h3>
+          <dl class="appointments">
+            <dt>Senior Editorial Board Member <span lang="zh-CN">高级编委</span></dt>
+            <dd><em>Discover Nano</em></dd>
 
-  <h3>Biography <span lang="zh-CN">个人简介</span></h3>
-  <p>
-    Yi Cheng received his B.S. in Materials Science from Fudan University in 2017
-    and his Ph.D. in Chemistry from Peking University in 2022 under the supervision
-    of Prof. Zhongfan Liu. From 2022 to 2026, he worked with Prof. James M. Tour
-    as a Rice Academy Fellow at Rice University. He joined Fudan University in 2026
-    as an Assistant Professor.
-  </p>
-  <p>
-    His research focuses on flash Joule heating for waste upcycling, nanomaterials
-    synthesis, and environmental remediation. His group studies how rapid heating
-    and cooling control the crystal phase and morphology of silicon carbide derived
-    from waste glass fibers. He also develops electrothermal processes to break down
-    persistent fluorinated pollutants and recover fluorine as useful inorganic fluorides.
-  </p>
-  <p>
-    He has published over 50 peer-reviewed articles, including more than 20 as
-    first or corresponding author in journals such as <em>Nature Sustainability</em>,
-    <em>Nature Water</em>, <em>Nature Chemical Engineering</em>,
-    <em>Nature Communications</em>, <em>Journal of the American Chemical Society</em>,
-    <em>Matter</em>, <em>Energy &amp; Environmental Science</em>, and <em>ACS Nano</em>.
-    He is a named inventor on more than 30 patents and patent applications.
-    Several of these technologies are being developed for industrial use.
-  </p>
-  <p>
-    He serves as an independent peer reviewer for <em>Nature Communications</em>,
-    <em>Environmental Science &amp; Technology</em>, <em>Science Bulletin</em>,
-    <em>ACS Applied Materials &amp; Interfaces</em>, <em>Nanoscale</em>, and other journals.
-  </p>
-</div>
+            <dt>Young Editorial Board Member <span lang="zh-CN">青年编委</span></dt>
+            <dd>
+              <em>Science Bulletin</em>, <em>The Innovation Materials</em>,
+              <em>Carbon Energy</em>, <em>SusMat</em>, <em>Advanced Fiber Materials</em>,
+              <em>Carbon Neutralization</em>, <em>EcoEnergy</em>
+            </dd>
 
-<h3>Awards and Honors</h3>
+            <dt>Young Academic Advisor <span lang="zh-CN">青年学术顾问</span></dt>
+            <dd><em>Exploration</em></dd>
+          </dl>
+        </section>
+      </div>
+    </div>
 
-<ul>
+    <section class="bio">
+      <h2 class="section-title">Biography <span lang="zh-CN">个人简介</span></h2>
+      <p>
+        Yi Cheng received his B.S. in Materials Science from Fudan University in 2017
+        and his Ph.D. in Chemistry from Peking University in 2022, where he worked under
+        the supervision of Prof. Zhongfan Liu. From 2022 to 2026, he conducted postdoctoral
+        research with Prof. James M. Tour at Rice University, where he held a Rice Academy
+        Fellowship from 2022 to 2024. He joined Fudan University as an Assistant Professor in 2026.
+      </p>
+      <p>
+        His research focuses on flash Joule heating for waste upcycling, nanomaterial
+        synthesis, and environmental remediation. His group studies how rapid heating
+        and cooling control the crystal phase and morphology of silicon carbide derived
+        from waste glass fibers. He also develops electrothermal processes to break down
+        persistent fluorinated pollutants and recover fluorine as useful inorganic fluorides.
+      </p>
+      <p>
+        He has published over 50 peer-reviewed articles, including more than 20 as
+        first or corresponding author in journals such as <em>Nature Sustainability</em>,
+        <em>Nature Water</em>, <em>Nature Chemical Engineering</em>,
+        <em>Nature Communications</em>, <em>Journal of the American Chemical Society</em>,
+        <em>Matter</em>, <em>Energy &amp; Environmental Science</em>, and <em>ACS Nano</em>.
+        He is a named inventor on more than 30 patents and patent applications.
+        Several of these technologies are being developed for industrial use.
+      </p>
+      <p>
+        He serves as an independent peer reviewer for <em>Nature Communications</em>,
+        <em>Environmental Science &amp; Technology</em>, <em>Science Bulletin</em>,
+        <em>ACS Applied Materials &amp; Interfaces</em>, <em>Nanoscale</em>, and other journals.
+      </p>
+    </section>
 
-  <li>Rising Star Gold Award, <em>Nano Research Energy</em> (2026)</li>
-  <li>Outstanding Young Editorial Board Member, <em>Advanced Fiber Materials</em> (2026)</li>
-  <li>Excellence in Postdoctoral Research Award, Rice University (2025)</li>
-  <li>Emerging Scholar Award, <em>Advanced Powder Materials</em> (2025)</li>
-  <li>Carbon Future Young Investigator Honorable Mention Award (2024)</li>
-  <li>Rice Academy Fellowship, Rice University (2022–2024)</li>
-  <li>Outstanding Graduate Award, Beijing Municipality (2022)</li>
-  <li>Outstanding Ph.D. Graduate Award, Peking University (2022)</li>
-  <li>Presidential Scholarship, Peking University (2017, 2018, 2021)</li>
-  <li>National Graduate Scholarship, Ministry of Education of China (2021)</li>
-  <li>Award for Academic Innovation, Peking University (2021)</li>
-  <li>“Chem Star” Award, College of Chemistry and Molecular Engineering, Peking University (2021)</li>
-  <li>“Nano Star” Award, Center for Nanochemistry, Peking University (2021)</li>
-  <li>Merit Student, Peking University (2019,2020)</li>
-  <li>MUFG Scholarship, Peking University (2018,2019)</li>
-  <li>Award for Scientific Research, Peking University (2018)</li>
-  <li>Outstanding Undergraduate Graduate Award, Fudan University (2017)</li>
-  <li>Merit Student, Fudan University (2016)</li>
-  <li>Xiyuan Undergraduate Research Endowment, Fudan University (2015–2016)</li>
-  <li>ExxonMobil Scholarship, Fudan University (2015)</li>
-</ul>
-
+    <section>
+      <h2 class="section-title">Awards and Honors <span lang="zh-CN">奖励与荣誉</span></h2>
+      <ul class="awards">
+        <li>
+          <span class="year">2026</span>
+          <span>Rising Star Gold Award, <em>Nano Research Energy</em></span>
+        </li>
+        <li>
+          <span class="year">2026</span>
+          <span>Outstanding Young Editorial Board Member, <em>Advanced Fiber Materials</em></span>
+        </li>
+        <li>
+          <span class="year">2025</span>
+          <span>Excellence in Postdoctoral Research Award, Rice University</span>
+        </li>
+        <li>
+          <span class="year">2025</span>
+          <span>Emerging Scholar Award, <em>Advanced Powder Materials</em></span>
+        </li>
+        <li>
+          <span class="year">2024</span>
+          <span>Carbon Future Young Investigator Honorable Mention Award</span>
+        </li>
+        <li>
+          <span class="year">2022–2024</span>
+          <span>Rice Academy Fellowship, Rice University</span>
+        </li>
+        <li>
+          <span class="year">2022</span>
+          <span>Outstanding Graduate Award, Beijing Municipality</span>
+        </li>
+        <li>
+          <span class="year">2022</span>
+          <span>Outstanding Ph.D. Graduate Award, Peking University</span>
+        </li>
+        <li>
+          <span class="year">2017, 2018, 2021</span>
+          <span>Presidential Scholarship, Peking University</span>
+        </li>
+        <li>
+          <span class="year">2021</span>
+          <span>National Graduate Scholarship, Ministry of Education of China</span>
+        </li>
+        <li>
+          <span class="year">2021</span>
+          <span>Award for Academic Innovation, Peking University</span>
+        </li>
+        <li>
+          <span class="year">2021</span>
+          <span>“Chem Star” Award, College of Chemistry and Molecular Engineering, Peking University</span>
+        </li>
+        <li>
+          <span class="year">2021</span>
+          <span>“Nano Star” Award, Center for Nanochemistry, Peking University</span>
+        </li>
+        <li>
+          <span class="year">2019, 2020</span>
+          <span>Merit Student, Peking University</span>
+        </li>
+        <li>
+          <span class="year">2018, 2019</span>
+          <span>MUFG Scholarship, Peking University</span>
+        </li>
+        <li>
+          <span class="year">2018</span>
+          <span>Award for Scientific Research, Peking University</span>
+        </li>
+        <li>
+          <span class="year">2017</span>
+          <span>Outstanding Graduate Award, Fudan University</span>
+        </li>
+        <li>
+          <span class="year">2016</span>
+          <span>Merit Student, Fudan University</span>
+        </li>
+        <li>
+          <span class="year">2015–2016</span>
+          <span>Xiyuan Undergraduate Research Endowment, Fudan University</span>
+        </li>
+        <li>
+          <span class="year">2015</span>
+          <span>ExxonMobil Scholarship, Fudan University</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,309 +1,314 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Cheng Research Lab @ FDU</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
+  <title>Cheng Research Lab | Fudan University</title>
+  <meta name="description" content="Yi Cheng’s group at Fudan University studies flash Joule heating, waste upcycling, resource recovery, and nanomaterial synthesis.">
   <style>
-    body{
-      font-family: Arial, Helvetica, sans-serif;
-      max-width: 1100px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.7;
-      color:#111;
+    :root {
+      --navy: #003f76;
+      --ink: #203447;
+      --muted: #506478;
+      --line: #d6e2ec;
     }
 
-    nav{
-      margin-bottom: 18px;
-      border-bottom: 1px solid #ddd;
-      padding-bottom: 10px;
-    }
-    nav a{
-      margin-right: 24px;
-      text-decoration: none;
-      color: #333;
-      font-size: 22px;
-    }
-    nav a:hover{ text-decoration: underline; }
+    * { box-sizing: border-box; }
 
-    #news {
-  margin-top: 60px;
-}
-    
-    h1{
-      font-size: 64px;
-      margin: 22px 0 10px 0;
-      letter-spacing: .3px;
+    body {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 20px 54px;
+      background: #fff;
+      color: var(--ink);
+      font: 16px/1.65 Arial, Helvetica, "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      overflow-wrap: anywhere;
     }
 
-    .hero{
-      width:100%;
-      height: 280px;
-      border-radius: 6px;
-      background-image: url("campus.jpg"); /* campus photo */
-      background-size: cover;
-      background-position: center;
-      margin: 18px 0 22px 0;
+    h1, h2, p, ul { margin: 0; }
+    h1, h2 { line-height: 1.2; color: var(--navy); }
+    ul { padding: 0; list-style: none; }
+    a { color: var(--navy); text-decoration: none; text-underline-offset: 4px; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+    img { display: block; width: 100%; height: auto; border-radius: 6px; }
+
+    /* Main navigation */
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 28px;
+      border-bottom: 1px solid var(--line);
     }
 
-    hr{
-      border: none;
-      border-top: 1px solid #eee;
-      margin: 18px 0 26px 0;
+    nav a { padding: 6px 0 10px; color: #333; font-size: 18px; }
+    nav a[aria-current="page"] {
+      color: var(--navy);
+      font-weight: bold;
+      border-bottom: 3px solid currentColor;
     }
 
-    .pi{
+    /* Lab and principal investigator */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 24px;
+      margin: 26px 0 20px;
+    }
+
+    h1 { font-size: clamp(28px, 5vw, 54px); letter-spacing: -.025em; }
+    .university { color: var(--muted); font-size: 19px; }
+    .campus { height: clamp(180px, 25vw, 300px); object-fit: cover; }
+
+    .pi {
       display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 26px;
-      align-items: start;
-      margin-top: 12px;
-    }
-    .pi img{
-      width:100%;
-      display:block;
-      border-radius: 6px;
+      grid-template-columns: clamp(190px, 21vw, 238px) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 48px);
+      margin-top: 36px;
     }
 
-    .pi h2{
-      margin: 0;
+    .name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 16px;
       font-size: 30px;
     }
-    .muted{ color:#666; }
 
-    .bio{
-      margin-top: 10px;
-      font-size: 18px;
-      color:#222;
-    }
-    .bio em{ font-style: italic; }
+    .position { color: var(--muted); font-size: 19px; font-weight: normal; }
+    .affiliation { margin: 10px 0 16px; color: var(--muted); }
+    .affiliation span { display: block; }
+    .bio p + p { margin-top: 10px; }
 
-    .btns{
-      margin-top: 14px;
-      display:flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn{
-      display:inline-block;
-      text-decoration:none;
-      padding: 9px 12px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      color:#111;
-      font-size: 16px;
-    }
-    .btn:hover{ border-color:#bbb; }
-    .btn.primary{
-      background:#333;
-      color:#fff;
-      border-color:#333;
-    }
-    .btn.primary:hover{ background:#111; border-color:#111; }
-
-    h3{
-      margin: 26px 0 8px 0;
-      font-size: 28px;
-    }
-
-    .card{
-      border-top: 1px solid #eee;
-      padding-top: 16px;
-      margin-top: 12px;
-    }
-
-    .links{
-      display:grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 18px;
-      margin-top: 10px;
-    }
-    .links a{
-      display:block;
+    .action {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
       padding: 8px 0;
-      text-decoration:none;
-      color:#333;
-      font-size: 18px;
+      font-weight: bold;
+      white-space: nowrap;
     }
-    .links a:hover{ text-decoration: underline; }
 
-    details{ margin-top: 12px; }
-    summary{ cursor:pointer; color:#333; }
+    .bio .action, .research .action { margin-top: 8px; }
 
-    @media (max-width: 900px){
-      h1{ font-size: 46px; }
-      .pi{ grid-template-columns: 1fr; }
-      .hero{ height: 220px; }
-      .links{ grid-template-columns: 1fr; }
+    /* Research, news, and institutional links */
+    .block { margin-top: 34px; }
+
+    .heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      min-height: 46px;
+      margin-bottom: 14px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .heading h2 { font-size: 24px; }
+    .heading .action { min-height: 44px; }
+    .news-list li {
+      display: grid;
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: 2px 18px;
+      padding: 10px 0;
+    }
+
+    .news-list li + li { border-top: 1px solid var(--line); }
+    .news-list time { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .news-list a { font-weight: 600; }
+    .news-list .message { display: block; color: var(--muted); }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px 28px;
+    }
+
+    .links a { display: inline-block; padding: 5px 0; }
+
+    @media (max-width: 900px) {
+      .pi { align-items: start; }
+      .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 740px) {
+      body { padding: 16px 18px 36px; }
+      nav { gap: 2px 20px; }
+      nav a { font-size: 16px; padding: 5px 0; }
+      .masthead { margin: 20px 0 14px; }
+      .university { font-size: 16px; }
+      .pi { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; margin-top: 24px; }
+      .profile { display: contents; }
+      .name { font-size: 23px; }
+      .position { font-size: 16px; }
+      .affiliation { font-size: 14px; line-height: 1.5; margin: 8px 0 0; }
+      .bio { grid-column: 1 / -1; }
+      .block { margin-top: 24px; }
+      .heading h2 { font-size: 22px; }
+      .news-list li { grid-template-columns: 1fr; }
+      .news-list time { font-size: 14px; }
+    }
+
+    @media (max-width: 560px) {
+      nav {
+        display: grid;
+        grid-template-columns: 1.25fr .8fr 1fr;
+        gap: 4px 8px;
+        justify-items: start;
+      }
+
+      .masthead { display: block; }
+      .campus { height: auto; }
+      .pi { grid-template-columns: 88px minmax(0, 1fr); align-items: center; }
+      .identity { display: contents; }
+      .affiliation { grid-column: 1 / -1; margin: 0; }
+      .name { display: grid; font-size: clamp(18px, 5.7vw, 25px); }
+      .links { grid-template-columns: 1fr; gap: 2px; }
     }
   </style>
 </head>
 
 <body>
+  <nav aria-label="Main navigation">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="team.html">Team</a>
+    <a href="research.html">Research</a>
+    <a href="publications.html">Publications</a>
+    <a href="https://chengyi212.github.io/news/index.html">News</a>
+    <a href="join.html">Join us</a>
+  </nav>
 
-<nav>
-  <a href="index.html">Home</a>
-  <a href="team.html">Team</a>
-  <a href="research.html">Research</a>
-  <a href="publications.html">Publications</a>
- <a href="news/">News</a>
-  <a href="join.html">Join us</a>
-</nav>
+  <main>
+    <header>
+      <div class="masthead">
+        <h1>Cheng Research Lab</h1>
+        <p class="university">Fudan University <span lang="zh-CN">复旦大学</span></p>
+      </div>
+      <img class="campus" src="https://chengyi212.github.io/campus.jpg"
+           width="1600" height="564" alt="Fudan University campus" fetchpriority="high">
+    </header>
 
-<h1>Cheng Research Lab</h1>
+    <section class="pi" aria-labelledby="pi-name">
+      <img src="https://chengyi212.github.io/yi_cheng.png" width="1024" height="1536" alt="Yi Cheng">
+      <div class="profile">
+        <div class="identity">
+          <h2 class="name" id="pi-name">
+            <a href="team.html">Yi Cheng <span lang="zh-CN">程熠</span></a>
+            <span class="position">Assistant Professor</span>
+          </h2>
+          <p class="affiliation">
+            Laboratory of Advanced Materials, College of Smart Materials and Future Energy, Fudan University
+            <span lang="zh-CN">复旦大学智能材料与未来能源创新学院 · 先进材料实验室</span>
+          </p>
+        </div>
+        <div class="bio">
+          <p>
+            Yi Cheng received his B.S. in Materials Science from Fudan University and his Ph.D.
+            in Chemistry from Peking University. He conducted postdoctoral research at Rice
+            University before joining Fudan University in 2026.
+          </p>
+          <p>
+            He has published over 50 peer-reviewed articles, including more than 20 as first or
+            corresponding author in journals such as <em>Nature Sustainability</em>, <em>Nature Water</em>,
+            <em>Nature Chemical Engineering</em>, <em>Nature Communications</em>, <em>JACS</em>,
+            <em>Matter</em>, <em>Energy &amp; Environmental Science</em>, and <em>ACS Nano</em>.
+            He is a named inventor on more than 30 patents and patent applications.
+            Several of these technologies are being developed for industrial use.
+          </p>
+          <a class="action" href="team.html">Full profile <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
 
-<div class="hero" aria-label="Campus view"></div>
+    <section class="block research" aria-labelledby="research-title">
+      <div class="heading">
+        <h2 id="research-title">Research Directions</h2>
+      </div>
+      <p>
+        We use flash Joule heating and other rapid electrothermal methods to study how
+        chemical bonds break, how elements migrate, and how nanomaterials form under extreme
+        heating and cooling rates. We apply these findings to recover resources from waste,
+        remove persistent pollutants, and control the crystal phase and morphology of functional materials.
+      </p>
+      <a class="action" href="research.html">Explore research <span aria-hidden="true">→</span></a>
+    </section>
 
-<div class="pi">
-  <div>
-    <img src="yi_cheng.png" alt="Yi Cheng">
-  </div>
+    <section class="block" id="news" aria-labelledby="news-title">
+      <div class="heading">
+        <h2 id="news-title">News</h2>
+        <a class="action" href="https://chengyi212.github.io/news/index.html" aria-label="View all news">
+          View all <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <ul id="newsList" class="news-list" aria-live="polite">
+        <li class="message">Browse the <a href="https://chengyi212.github.io/news/index.html">news archive</a>.</li>
+      </ul>
+    </section>
+  </main>
 
-  <div>
-    <h2>
-  <a href="team.html" style="text-decoration:none; color:inherit;">
-    Yi Cheng (程熠)
-  </a>
-  <span class="muted" style="font-weight:400;"> | Assistant Professor</span>
-   </h2>
+  <footer class="block">
+    <div class="heading"><h2>Links</h2></div>
+    <ul class="links">
+      <li><a href="https://www.fudan.edu.cn/" target="_blank" rel="noopener">Fudan University</a></li>
+      <li><a href="https://icome.fudan.edu.cn/" target="_blank" rel="noopener">iCOME @ Fudan University</a></li>
+      <li><a href="https://lam.fudan.edu.cn/" target="_blank" rel="noopener">LAM @ Fudan University</a></li>
+      <li><a href="https://jmtour.com/" target="_blank" rel="noopener">James M. Tour Group @ Rice University</a></li>
+      <li><a href="https://www.chem.pku.edu.cn/cnc/cn/" target="_blank" rel="noopener">CNC @ Peking University</a></li>
+    </ul>
+  </footer>
 
-    <div class="muted">
-      Laboratory of Advanced Materials, College of Smart Materials and Future Energy, Fudan University
-    </div>
+  <script>
+    const site = new URL("https://chengyi212.github.io/");
+    const newsList = document.getElementById("newsList");
 
-     <div class="muted">
-      复旦大学先进材料实验室
-    </div>
-
-    <div class="bio">
-      Yi Cheng is an assistant professor of the Laboratory of Advanced Materials, College of Smart Materials and Future Energy,
-      Fudan University. He received his B.S. degree from Fudan University and his Ph.D. degree from Peking University. He subsequently
-      carried out postdoctoral research at Rice University. He has published over 50 peer-reviewed journal articles, including more than
-      20 papers as first or corresponding author in leading journals such as <em>Nat. Sustain.</em>, <em>Nat. Water</em>, <em>Nat. Chem. Eng.</em>,
-      <em>Nat. Commun.</em>, <em>JACS</em>, <em>Matter</em>, <em>EES</em> and <em>ACS Nano</em>. He is also an inventor on more than 30 granted
-      or filed patents, with several technologies currently advancing toward industrial implementation.
-    </div>
-
-  </div>
-</div>
-
-<hr>
-
-<div class="card">
-  <h3>Research Directions</h3>
-  <div class="bio">
-    Our group operates at the intersection of materials science, chemistry, and environmental engineering, with a particular focus on
-    Flash Joule Heating (FJH) and other related extreme-condition synthesis technologies. We investigate transformation mechanisms
-    under extreme, transient electrothermal conditions, aiming to develop efficient, sustainable, and scalable strategies for solid waste
-    valorization, resource recovery, and functional material synthesis.
-  </div>
-  <div class="btns">
-    <a class="btn primary" href="research.html">Go to Research</a>
-</div>
-</div>
-
-<hr style="margin:60px 0 40px 0;">
-
-<section id="news">
-  <h2>News</h2>
-  <ul id="newsList" style="list-style:none;padding-left:0;"></ul>
-  <p><a href="/news/">View all →</a></p>
-</section>
-
-</div>
-</div>
-</div>
-
-<div class="card">
-  <h3>Links</h3>
- <div class="links">
-  <div>
-    <a href="https://www.fudan.edu.cn/" target="_blank" rel="noopener">
-      Fudan University
-    </a>
-  </div>
-   
-  <div>
-    <a href="https://icome.fudan.edu.cn/" target="_blank" rel="noopener">
-      iCOME @ Fudan University
-    </a>
-  </div>
-
-  <div>
-    <a href="https://lam.fudan.edu.cn/" target="_blank" rel="noopener">
-      LAM @ Fudan University
-    </a>
-  </div>
-
-  <div>
-    <a href="https://jmtour.com/" target="_blank" rel="noopener">
-      James M. Tour Group @ Rice University
-    </a>
-  </div>
-
-  <div>
-    <a href="https://www.chem.pku.edu.cn/cnc/cn/" target="_blank" rel="noopener">
-      CNC @ Peking University
-    </a>
-  </div>
-</div>
-</div>
-
-<script>
-  const NEWS_JSON = "/data/news.json";
-  const NEWS_PAGE_PREFIX = "/news/";
-
-  function fmtDate(iso) {
-    if (!iso) return "";
-
-    // 关键：避免时区问题，直接字符串处理
-    const [y, m, d] = iso.split("-");
-    return `${y}年${Number(m)}月${Number(d)}日`;
-  }
-
-  function displayDate(it) {
-    // 强制使用固定发布日期
-    return fmtDate(it.date);
-  }
-
-  async function loadNewsHome() {
-    const ul = document.getElementById("newsList");
-    if (!ul) return;
-
-    try {
-      const res = await fetch(NEWS_JSON, { cache: "no-store" });
-      if (!res.ok) throw new Error(`Failed to load news.json: ${res.status}`);
-
-      const items = await res.json();
-      if (!Array.isArray(items)) throw new Error("news.json must be an array");
-
-      // 按 date 倒序（确保都有 date）
-      items.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-
-      const latest = items.slice(0, 5);
-
-      ul.innerHTML = latest
-        .map(
-          (it) => `
-            <li style="margin:8px 0;">
-              <span style="color:#666; margin-right:10px;">
-                ${displayDate(it)}
-              </span>
-              <a href="${NEWS_PAGE_PREFIX}${it.slug}.html">${it.title}</a>
-            </li>`
-        )
-        .join("");
-    } catch (err) {
-      ul.innerHTML = `<li style="color:#888;">Unable to load news. (${String(err.message || err)})</li>`;
-      console.error(err);
+    // Local copies can still open the other lab pages.
+    if (location.protocol === "file:") {
+      for (const link of document.querySelectorAll('a[href]')) {
+        link.href = new URL(link.getAttribute("href"), site).href;
+      }
     }
-  }
 
-  loadNewsHome();
-</script>
+    function newsRow(item) {
+      const row = document.createElement("li");
+      const date = document.createElement("time");
+      const link = document.createElement("a");
+      const [year, month, day] = item.date.split("-");
 
+      date.dateTime = item.date;
+      date.lang = "zh-CN";
+      date.textContent = year + "年" + Number(month) + "月" + Number(day) + "日";
+      link.href = new URL("news/" + encodeURIComponent(item.slug) + ".html", site).href;
+      link.textContent = item.title;
+      row.append(date, link);
+      return row;
+    }
 
+    async function loadNews() {
+      try {
+        const response = await fetch(new URL("data/news.json", site), { cache: "no-store" });
+        if (!response.ok) throw new Error("News request failed: " + response.status);
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error("Invalid news data");
+
+        const latest = data
+          .filter(item => item && typeof item.title === "string" && item.title.trim()
+            && typeof item.slug === "string" && item.slug.trim()
+            && /^\d{4}-\d{2}-\d{2}$/.test(item.date))
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .slice(0, 5);
+
+        if (latest.length) newsList.replaceChildren(...latest.map(newsRow));
+      } catch (error) {
+        // Keep the static archive link available if the data cannot be loaded.
+        console.warn("Could not load recent news.", error);
+      }
+    }
+
+    loadNews();
+  </script>
 </body>
 </html>
